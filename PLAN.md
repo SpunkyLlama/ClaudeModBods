@@ -359,8 +359,26 @@ else first), **parked**, **done**.
    files found no `C:\Users` or `OneDrive` path and no personal name or email, and
    `gh secret *` is in the deny list in both settings files. The merged remote
    branch `chore/dispatch-setup` still exists (ETL auto-delete is off): the owner
-   deletes it in the web UI. Not yet verified: that `/plugin` shows
-   both plugins; the Node version for the queue CLI (needs 22.18 or later); his
+   deletes it in the web UI.
+   Install state on the owner's Windows machine (2026-11-29, owner's screenshots):
+   - The `CLAUDE_CODE_PLUGIN_DIRS` entry in `~/.claude/settings.json` already named
+     both plugin folders in a live clone (semicolon-separated), and the clone is at
+     the pinned `aefbc68` with both `plugin.json` files present.
+   - Neither the `claude` CLI nor Node was on PATH in any terminal, so
+     `claude plugin validate` could not run, and `dispatch.json`'s bare `claude`
+     would have failed at the first dispatch. Fixed: the CLI was installed with the
+     official PowerShell installer (2.1.332) and its folder added to the user PATH;
+     Node v26.13.1 was installed from nodejs.org. Both print their version in a
+     fresh Command Prompt. Not rechecked in the Anaconda prompt after the install.
+   - `claude plugin validate` on both folders: "passed with warnings". The warnings
+     were no author, no LICENSE or icon (directory-submission checks), and about
+     250 TypeScript type errors in `owner-queue`'s test and source files, which look
+     like its types being older than the 2.1.332 engine types. Whether the plugin
+     runs correctly was not tested. `/plugin` may not list folder-loaded plugins
+     (unverified).
+   Not yet verified: that `/skills` lists
+   `session-dispatch-managers-build-review:session-rules` and `/owner` opens the
+   pane in the desktop app (after a full quit and reopen); his
    answers on dispatch from the desktop app and on a manager with no ruleset
    (his docs are silent); whether the owner's login stays in the draft
    `PROJECT-RULES.md`; the first real dispatch (a tiny tests-only ticket, dry run
