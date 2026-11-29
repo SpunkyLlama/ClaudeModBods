@@ -189,6 +189,10 @@ have been lost before.
    is unknown. Live check written; no code change.
 3. [ ] **Adopt benjamininja's planner, builder-manager and owner-queue** on the
    Windows machine (gated: owner; projects 4 and 9). Doing, 2026-11-24.
+   - Done when: the readiness checklist in
+     [#49](https://github.com/SpunkyLlama/ClaudeModBods/issues/49) is ticked or
+     struck out by the owner (drafted 2026-11-29 after the first day of use in
+     the ETL repo).
    - Read by Claude (read, not run): his handoff doc, the session-rules and
      session-dispatch skills, the role files, the owner-queue mod's code and
      `dispatch.ps1` / `relink_live.ps1`, at `aefbc68`. Not read: the owner-queue
@@ -340,6 +344,9 @@ else first), **parked**, **done**.
    Windows machine (his handoff doc: `docs/handoff/baseball-session-dispatch.md`).
    Do not rebuild it. Later, optionally, a thin read-only mod showing open items
    from `MEMORY.md`, GitHub issue and PR state, and the queue file.
+   **Readiness bar:** [#49](https://github.com/SpunkyLlama/ClaudeModBods/issues/49),
+   the checklist this item closes against (2026-11-29). Not done yet: usable in
+   the ETL repo under the owner's watch.
    Progress 2026-11-28 (ETL repo first). Drafts are in `docs/task3-etl-drafts/`
    (`README.md` there lists every file and where it goes). Read at the pinned commit
    `aefbc68`, not run: the plugin works, but a real `-Apply` start has not been
