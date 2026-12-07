@@ -49,6 +49,8 @@ new summary under 400 words, so never keep a list there. It is gitignored.
 - **Layout.** One folder per mod: `.claude-plugin/plugin.json`, `hooks/`,
   `types/index.d.ts`, `tests/`. The root `.claude-plugin/marketplace.json` lists
   every mod. Add a mod by adding its folder and a marketplace entry.
+- **Submodule.** `vendor/skills-plugins-hooks-agents` is benjamininja's repo,
+  pinned (see `PLAN.md`). After a clone, run `git submodule update --init`.
 - **Mods are isolated.** An installed mod is a copy of its own folder, so one
   mod cannot import another's files. Duplicate small shared code, or generate
   it into each mod with a script and check the copies match in tests.
