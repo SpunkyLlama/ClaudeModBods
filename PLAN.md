@@ -203,6 +203,17 @@ have been lost before.
      `session-dispatch-managers-build-review`) from a clone pinned at `aefbc68`,
      and do not run `relink_live.ps1`. The owner trusts the author; the pin
      is about mistakes and blast radius, not intent.
+   - Moving into this repo (2026-12-07, owner's decision,
+     [#51](https://github.com/SpunkyLlama/ClaudeModBods/issues/51)): the upstream
+     is a git submodule at `vendor/skills-plugins-hooks-agents`, pinned at
+     `aefbc68`. Both plugins load from there, inside the mods checkout:
+     `vendor/skills-plugins-hooks-agents/plugins/owner-queue` and
+     `.../plugins/session-dispatch-managers-build-review`. Owner steps 5 to 9 of
+     #51 (pull, `git submodule update --init`, repoint `CLAUDE_CODE_PLUGIN_DIRS`,
+     check `dispatch-projects.json`, restart and check, then retire the old clone)
+     are not done yet. To move the pin: `git -C
+     vendor/skills-plugins-hooks-agents checkout <sha>`, then commit the changed
+     gitlink on a branch with a PR (read what changed upstream first).
    - Drafts merged (ModBods PRs #34, #35): `docs/task3-etl-drafts/`. Not applied
      anywhere. The `CLAUDE.md` wording for a delegated merge is a proposal only.
      Open: the path rule (the manager must not merge a builder PR touching the
@@ -347,6 +358,10 @@ else first), **parked**, **done**.
    **Readiness bar:** [#49](https://github.com/SpunkyLlama/ClaudeModBods/issues/49),
    the checklist this item closes against (2026-11-29). Not done yet: usable in
    the ETL repo under the owner's watch.
+   Source (2026-12-07, #51): the plugins load from the submodule
+   `vendor/skills-plugins-hooks-agents` in this repo, pinned at `aefbc68`, in
+   place of the separate clone once the owner repoints `CLAUDE_CODE_PLUGIN_DIRS`
+   (objective 3 has the owner's steps and how to move the pin).
    Progress 2026-11-28 (ETL repo first). Drafts are in `docs/task3-etl-drafts/`
    (`README.md` there lists every file and where it goes). Read at the pinned commit
    `aefbc68`, not run: the plugin works, but a real `-Apply` start has not been
