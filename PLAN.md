@@ -76,7 +76,8 @@ have been lost before.
 - Planner and manager plugins (#51, 2026-12-08): loaded from the submodule in
   the terminal (`/skills` lists `session-rules`); not in the desktop app.
   `/owner` opens its pane in the terminal in the ETL clone (owner, 2026-12-08).
-  Still to check: a real planner or manager session.
+  The owner closed #51 after PR #54 (2026-12-09). Whether the ETL session
+  started 2026-12-09 ran as planner or manager was not checked.
 - Cache Keeper `/handoff`: run it here and confirm the `## Projects` section of
   `PLAN.md` lands at the bottom of `HANDOFF.md`.
 - Brain Dump 0.3.0 (checked 2026-11-23, desktop app, two new chats; owner
@@ -374,6 +375,24 @@ else first), **parked**, **done**.
    **Readiness bar:** [#49](https://github.com/SpunkyLlama/ClaudeModBods/issues/49),
    the checklist this item closes against (2026-11-29). Not done yet: usable in
    the ETL repo under the owner's watch.
+   Status 2026-12-09 (read by Claude, nothing changed; comment on #49): no box
+   ticked. ETL work has been idle since 2026-11-29.
+   - `claude agents --json`: three idle ETL sessions. Two processes share one
+     session id (`f653e3ef`, started 2026-11-29 and 2026-12-07); the 11-29 one
+     loaded the plugins from the old clone, now renamed. Owner to stop it.
+   - ETL #33 (ruleset skill): its worktree `ticket-33-etl-ruleset` is clean at
+     `b181ec4` with no commits and no session; `.claude/skills/` does not exist.
+     ETL `PLANNER.md` says "in build". Owner decides: restart or remove.
+   - Queue: the "paste the `v_player_projections` SQL" Action (2026-11-29) is
+     in the ETL main checkout's working copy only, never committed (the #49
+     "land on `main`" item, failing). That checkout is 2 commits behind
+     `origin/main`; neither touches `NEEDS-OWNER.md`.
+   - Full two-key loop: ETL #44 open, not dispatched. ModBods #47, #48 open.
+   - The #49 desktop-app item: overtaken by the terminal decision; strike-through
+     wording drafted on #49 for the owner.
+   Next, in order: stop the 11-29 session; `git pull` in the ETL checkout and
+   have the manager commit the queue entry by PR; decide #33; run ETL #44
+   through the full two-key loop from the terminal.
    Source (2026-12-07, #51): the plugins load from the submodule
    `vendor/skills-plugins-hooks-agents` in this repo, pinned at `aefbc68`, in
    place of the separate clone once the owner repoints `CLAUDE_CODE_PLUGIN_DIRS`
