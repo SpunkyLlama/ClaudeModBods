@@ -74,9 +74,9 @@ have been lost before.
 
 ## Live checks (owner; Claude cannot run these)
 - Planner and manager plugins (#51, 2026-12-08): loaded from the submodule in
-  the terminal (`/skills` lists `session-rules`); not in the desktop app. Still
-  to check in the terminal: `/owner` opens its pane, then a real planner or
-  manager session.
+  the terminal (`/skills` lists `session-rules`); not in the desktop app.
+  `/owner` opens its pane in the terminal in the ETL clone (owner, 2026-12-08).
+  Still to check: a real planner or manager session.
 - Cache Keeper `/handoff`: run it here and confirm the `## Projects` section of
   `PLAN.md` lands at the bottom of `HANDOFF.md`.
 - Brain Dump 0.3.0 (checked 2026-11-23, desktop app, two new chats; owner
@@ -225,7 +225,8 @@ have been lost before.
      whether his setup runs from the desktop app. **Owner's decision
      (2026-12-08): run planner and manager sessions from the terminal**
      (`claude` in the ETL clone). Builders already run there (`dispatch.json`
-     calls bare `claude`). #51 stays open until a real planner or manager
+     calls bare `claude`). `/owner` opens its pane in the terminal in the ETL
+     clone (owner, 2026-12-08). #51 stays open until a real planner or manager
      session has run. To move the pin: `git -C
      vendor/skills-plugins-hooks-agents checkout <sha>`, then commit the changed
      gitlink on a branch with a PR (read what changed upstream first).
@@ -415,8 +416,11 @@ else first), **parked**, **done**.
      (unverified).
    Checked 2026-12-08 (#51): `/skills` lists
    `session-dispatch-managers-build-review:session-rules` in the terminal but not
-   in the desktop app; planner and manager sessions run from the terminal. Not yet
-   verified: `/owner` opening its pane in the terminal; his
+   in the desktop app; planner and manager sessions run from the terminal.
+   `/owner` opens its pane in the terminal in the ETL clone (owner, 2026-12-08).
+   The pane shows only `NEEDS-OWNER.md` queues: the session's own project's,
+   plus any listed in the plugin's `queues` setting (README at `aefbc68`; a
+   second project not tried). Not yet verified: his
    answers on dispatch from the desktop app and on a manager with no ruleset
    (his docs are silent); whether the owner's login stays in the draft
    `PROJECT-RULES.md`; the first real dispatch (a tiny tests-only ticket, dry run
