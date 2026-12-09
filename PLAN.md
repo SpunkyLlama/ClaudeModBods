@@ -73,6 +73,10 @@ have been lost before.
    or missing: flashing, the side pane, per-card dollars.
 
 ## Live checks (owner; Claude cannot run these)
+- Planner and manager plugins (#51, 2026-12-08): loaded from the submodule in
+  the terminal (`/skills` lists `session-rules`); not in the desktop app. Still
+  to check in the terminal: `/owner` opens its pane, then a real planner or
+  manager session.
 - Cache Keeper `/handoff`: run it here and confirm the `## Projects` section of
   `PLAN.md` lands at the bottom of `HANDOFF.md`.
 - Brain Dump 0.3.0 (checked 2026-11-23, desktop app, two new chats; owner
@@ -209,9 +213,20 @@ have been lost before.
      `aefbc68`. Both plugins load from there, inside the mods checkout:
      `vendor/skills-plugins-hooks-agents/plugins/owner-queue` and
      `.../plugins/session-dispatch-managers-build-review`. Owner steps 5 to 9 of
-     #51 (pull, `git submodule update --init`, repoint `CLAUDE_CODE_PLUGIN_DIRS`,
-     check `dispatch-projects.json`, restart and check, then retire the old clone)
-     are not done yet. To move the pin: `git -C
+     #51 done 2026-12-08: `CLAUDE_CODE_PLUGIN_DIRS` names both submodule
+     folders; `dispatch-projects.json` needed no change (it lists only
+     `C:/work/fantasy-baseball-etl`); the old clone is renamed
+     `C:\claude-live\skills-plugins-hooks-agents.old`, not deleted.
+     **Terminal yes, desktop app no** (2026-12-08): `claude plugin list` (CLI
+     2.1.339) shows both plugins loaded from the submodule path, and `/skills`
+     in the terminal lists `session-rules` (owner). The desktop app does not list
+     it after a full quit and reopen (owner), with the same settings file.
+     Why is unknown: not looked up in the docs; the author has not answered
+     whether his setup runs from the desktop app. **Owner's decision
+     (2026-12-08): run planner and manager sessions from the terminal**
+     (`claude` in the ETL clone). Builders already run there (`dispatch.json`
+     calls bare `claude`). #51 stays open until a real planner or manager
+     session has run. To move the pin: `git -C
      vendor/skills-plugins-hooks-agents checkout <sha>`, then commit the changed
      gitlink on a branch with a PR (read what changed upstream first).
    - Drafts merged (ModBods PRs #34, #35): `docs/task3-etl-drafts/`. Not applied
@@ -398,9 +413,10 @@ else first), **parked**, **done**.
      like its types being older than the 2.1.332 engine types. Whether the plugin
      runs correctly was not tested. `/plugin` may not list folder-loaded plugins
      (unverified).
-   Not yet verified: that `/skills` lists
-   `session-dispatch-managers-build-review:session-rules` and `/owner` opens the
-   pane in the desktop app (after a full quit and reopen); his
+   Checked 2026-12-08 (#51): `/skills` lists
+   `session-dispatch-managers-build-review:session-rules` in the terminal but not
+   in the desktop app; planner and manager sessions run from the terminal. Not yet
+   verified: `/owner` opening its pane in the terminal; his
    answers on dispatch from the desktop app and on a manager with no ruleset
    (his docs are silent); whether the owner's login stays in the draft
    `PROJECT-RULES.md`; the first real dispatch (a tiny tests-only ticket, dry run
