@@ -393,6 +393,20 @@ else first), **parked**, **done**.
    Next, in order: stop the 11-29 session; `git pull` in the ETL checkout and
    have the manager commit the queue entry by PR; decide #33; run ETL #44
    through the full two-key loop from the terminal.
+   Status 2026-12-19, first full loop (ETL #44), not finished:
+   - Done: queue entry landed (ETL PR #56); #44 dispatched; builder `etl-44`
+     opened draft ETL PR #57 (one new test file, CI green).
+   - Parked: the brief asks for each test to be seen failing on broken code,
+     and the builder's settings refuse edits to `csv_to_batches.py`. A brief
+     that asks for what the fence forbids (the #49 "briefs" item). The owner
+     chose to run the breaks by hand.
+   - First run (owner, Anaconda PowerShell): 31 one-line breaks, each noticed
+     by at least one test, worktree clean after. 9 of 50 tests listed as never
+     failing: 4 were a name-parsing bug in Claude's script (the logs show they
+     failed), 5 need their own break. Three breaks added; second run pending.
+   - Then: proof posted on PR #57, manager resumes `etl-44` (listed as
+     blocked, no live process) to add it and mark the PR ready, re-proof, code
+     review, merge, closeout. No planner or manager session running.
    Source (2026-12-07, #51): the plugins load from the submodule
    `vendor/skills-plugins-hooks-agents` in this repo, pinned at `aefbc68`, in
    place of the separate clone once the owner repoints `CLAUDE_CODE_PLUGIN_DIRS`
