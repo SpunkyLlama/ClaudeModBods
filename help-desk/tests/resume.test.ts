@@ -105,13 +105,16 @@ console.log('wiring in register.tsx')
 // Mods are isolated (a mod cannot import another's files), so these few lines are duplicated.
 console.log('shared helpers match the Cache Keeper copy')
 {
-  const pick = (src: string) =>
-    [
+  // A Windows checkout can have CRLF line endings, which `\n}\n` would miss.
+  const pick = (raw: string) => {
+    const src = raw.replace(/\r\n/g, '\n')
+    return [
       /export const CHAT_PREFIX[^\n]*\n/.exec(src)?.[0],
       /export const MAX_CHATS[^\n]*\n/.exec(src)?.[0],
       /export const chatKey[^\n]*\n/.exec(src)?.[0],
       /export function excessKeys[\s\S]*?\n}\n/.exec(src)?.[0],
     ].join('')
+  }
   const mine = pick(readFileSync('hooks/resume.ts', 'utf8') as string)
   const theirs = pick(readFileSync('../cache-keeper/hooks/resume.ts', 'utf8') as string)
   check('the four shared definitions are non-empty', mine.length > 200 && !mine.includes('undefined'), true)
