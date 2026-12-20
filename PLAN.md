@@ -458,6 +458,22 @@ else first), **parked**, **done**.
      like its types being older than the 2.1.332 engine types. Whether the plugin
      runs correctly was not tested. `/plugin` may not list folder-loaded plugins
      (unverified).
+   - Re-run 2026-12-20 with `--strict` (CLI 2.1.353, submodule still at
+     `aefbc68`, run by Claude): **both plugins fail**, while Cache Keeper, Brain
+     Dump and Help Desk pass. `--strict` makes warnings errors.
+     `session-dispatch-managers-build-review` fails only on the missing `author`
+     in `plugin.json`. `owner-queue` fails on `author` and 251 TypeScript errors,
+     the same count as 2026-11-29: 189 in its `*.test.ts` files, 62 in shipped
+     code (`register.tsx` 14, `parse.ts` 20, `queue-edit.ts` 24, `queue-cli.ts`
+     4). Most are "possibly undefined" (TS2532, TS2345, TS18048). Others are engine
+     type drift: `CommandRunInput` now needs `origin` and `presentation`, and
+     `ProcessRunResult` needs `isStdoutTruncated` and `isStderrTruncated`.
+     `queue-cli.ts` has no Node types (`process`, `node:fs`). Help Desk uses the
+     same `tsconfig.json` (both extend the engine's) and passes, so the strictness
+     is not ours. Directory-only, not part of the verdict: no LICENSE (both), no
+     icon (all five). Not shown: that any of this breaks owner-queue at run time
+     (the pane opens, 2026-12-08). The fix belongs upstream; this repo does not
+     edit the submodule. The submodule's `git status` was clean after the run.
    Checked 2026-12-08 (#51): `/skills` lists
    `session-dispatch-managers-build-review:session-rules` in the terminal but not
    in the desktop app; planner and manager sessions run from the terminal.
