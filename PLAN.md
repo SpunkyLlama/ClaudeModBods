@@ -393,20 +393,31 @@ else first), **parked**, **done**.
    Next, in order: stop the 11-29 session; `git pull` in the ETL checkout and
    have the manager commit the queue entry by PR; decide #33; run ETL #44
    through the full two-key loop from the terminal.
-   Status 2026-12-19, first full loop (ETL #44), not finished:
-   - Done: queue entry landed (ETL PR #56); #44 dispatched; builder `etl-44`
-     opened draft ETL PR #57 (one new test file, CI green).
-   - Parked: the brief asks for each test to be seen failing on broken code,
-     and the builder's settings refuse edits to `csv_to_batches.py`. A brief
-     that asks for what the fence forbids (the #49 "briefs" item). The owner
-     chose to run the breaks by hand.
-   - First run (owner, Anaconda PowerShell): 31 one-line breaks, each noticed
-     by at least one test, worktree clean after. 9 of 50 tests listed as never
-     failing: 4 were a name-parsing bug in Claude's script (the logs show they
-     failed), 5 need their own break. Three breaks added; second run pending.
-   - Then: proof posted on PR #57, manager resumes `etl-44` (listed as
-     blocked, no live process) to add it and mark the PR ready, re-proof, code
-     review, merge, closeout. No planner or manager session running.
+   First full two-key loop, ETL #44, finished 2026-12-19: ETL PR #57 (one new
+   test file) was dispatched, built, reviewed, re-proved and squash-merged by
+   the manager as `e514fb9`; #44 is closed. The review, re-proof and merge
+   notes are comments on that PR. What the loop taught:
+   - The brief asked for each test to be seen failing on broken code, but the
+     builder's settings refuse edits to `csv_to_batches.py`. The owner ran the
+     breaks by hand: 34 one-line breaks, each noticed, all 50 tests seen
+     failing, worktree clean after. A brief asked for what the fence forbids.
+   - The builder's settings also refuse `gh pr edit` and `gh pr ready`, so the
+     owner ran both from the queue.
+   - The re-check reviewer ran `gh issue view`, which its packet does not
+     allow (read-only, recorded on #44 and PR #57).
+   - Code review: no blocking finding. Of three advisories the builder fixed
+     one, disputed one (accepted) and left the PR body one to the owner.
+   - The builder messaged its manager directly, after the owner told it to
+     and named the manager session.
+   ETL `MANAGER.md` also records the builder's refused `gh pr edit` and
+   `gh pr ready` under its lessons.
+   **Checklist state (checked 2026-12-20):** the #49 ticks for the full loop,
+   the builder's report and queue entries on `main` are drafted for the owner;
+   the desktop-app line is to be struck. Still open: the ruleset commit (the
+   #33 draft passed re-proof 2026-12-19; the owner commits it from the queue),
+   the early-merge guard, a dispatch on a pane answer, #47, #48, the brief
+   check, the `owner-queue` type errors and the second repo (one planner and
+   queue decided, ETL #58; `hod-decision-engine` not set up).
    Source (2026-12-07, #51): the plugins load from the submodule
    `vendor/skills-plugins-hooks-agents` in this repo, pinned at `aefbc68`, in
    place of the separate clone once the owner repoints `CLAUDE_CODE_PLUGIN_DIRS`
