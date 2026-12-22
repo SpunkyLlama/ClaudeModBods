@@ -515,7 +515,7 @@ else first), **parked**, **done**.
      has no Standings batch files, so a real `skip_scrape` run would reload the
      player tables from that old data and leave the standings tables untouched.
      Do not read the mismatch flag as a pass or fail for dispatched tickets.
-5. **Cache Keeper upkeep** (next, owner steps left). Now 1.2.1.
+5. **Cache Keeper upkeep** (next, owner steps left). Now 1.2.2.
    - Live check that the cache lifetime is learned: done 2026-11-23, 1h (see Live
      checks above).
    - 1.2.1 (PR #30): each chat's last reply is saved per chat, so a chat you leave
@@ -524,6 +524,20 @@ else first), **parked**, **done**.
      come back, run `/cache`: it should show `warm` with your earlier turns and Σ,
      not `Σ 0` and "0 turns seen". Relies on `startedAt` staying stable across a
      resume and the plugin store persisting; neither is verified.
+   - 1.2.2 (PR #60, merged 2026-12-22): the cold-send guard's "cache expired ... ago"
+     showed minutes:seconds, so a chat idle for days read `6942:49` (about 4 days
+     19 hours). It now reads in words, for example "4 days 19 hours". The warm
+     countdown keeps mm:ss. 16 new offline tests (`tests/format.test.ts`), expected
+     values worked out by hand. **Pending live check:** after the plugin updates to
+     1.2.2 in the chat where it was seen, the guard message should show words. Not
+     checked: how that chat loads Cache Keeper (marketplace or dev copy), so the
+     update path is unknown.
+   - Seen live 2026-12-22 (owner's screenshot, Claude app on iPhone, a chat idle for
+     days): the guard fired twice, once at `6942:49` and once at `9589:52` (the
+     second after "Where are we at?"), and the third send of the same text went
+     through. So the guard does drop a message after a long idle and lets a resend
+     pass. Open: why it fired twice on different days (when the `held` flag resets),
+     which was not looked at; the guard is otherwise still not fully live-checked.
    - Paused by the owner (2026-11-24): the cold-send guard check and the one-copy
      check. A resumed chat now keeps its record, so the guard can fire on one; no
      offline test covers the guard.
@@ -627,6 +641,8 @@ else first), **parked**, **done**.
 - [ ] A `docs/` folder and ADRs, once decisions need alternatives written down.
 
 ## Shipped
+- 2026-12-22: Cache Keeper 1.2.2, PR #60: the cold-send guard's elapsed time is shown
+  in words (4 days 19 hours), not minutes:seconds; 16 new offline tests.
 - 2026-11-28: ETL PR 23 merged: `permissions: contents: read` for `etl.yml`, the only
   workflow without a permissions block (the job only checks out the code and uploads
   logs; no token use found in the code or workflows). CI green, but that CI does not
