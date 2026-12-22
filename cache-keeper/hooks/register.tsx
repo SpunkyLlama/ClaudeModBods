@@ -1,6 +1,7 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
+import { ago } from './format'
 import { learn, observe, tokensOf } from './lifetime'
 import { extractSection, withPinned } from './pinned'
 import { chatKey, excessKeys, restore } from './resume'
@@ -292,7 +293,7 @@ export const register: Register = (on, options) => {
     await update($, snap, x => ({ ...x, held: true }))
     return {
       drop:
-        `Cache Keeper: the cache expired ${clock((now - s.lastAt) / 1000 - ttl)} ago, so this message ` +
+        `Cache Keeper: the cache expired ${ago((now - s.lastAt) / 1000 - ttl)} ago, so this message ` +
         `re-reads about ${k(context.tokens ?? 0)} tokens (${context.percent}% of context) uncached. ` +
         `Send it again to go ahead, or /handoff and start a fresh chat.`,
     }
