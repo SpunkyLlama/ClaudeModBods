@@ -515,7 +515,7 @@ else first), **parked**, **done**.
      has no Standings batch files, so a real `skip_scrape` run would reload the
      player tables from that old data and leave the standings tables untouched.
      Do not read the mismatch flag as a pass or fail for dispatched tickets.
-5. **Cache Keeper upkeep** (next, owner steps left). Now 1.2.2.
+5. **Cache Keeper upkeep** (next, owner steps left). Now 1.2.3.
    - Live check that the cache lifetime is learned: done 2026-11-23, 1h (see Live
      checks above).
    - 1.2.1 (PR #30): each chat's last reply is saved per chat, so a chat you leave
@@ -532,6 +532,13 @@ else first), **parked**, **done**.
      1.2.2 in the chat where it was seen, the guard message should show words. Not
      checked: how that chat loads Cache Keeper (marketplace or dev copy), so the
      update path is unknown.
+   - 1.2.3 (PR #62, merged 2026-12-23): when `/handoff` writes nothing it says why
+     and what to do, instead of always "Nothing to summarize yet?". The engine's
+     type docs say `nothing-to-fork` means it holds no snapshot of the conversation:
+     until a turn has run to its end, and again after `/clear` or some resumes. Seen
+     live 2026-12-23 in a long chat; a reopened chat is the likely cause, not
+     confirmed. 13 new offline checks. **Pending live check:** `/handoff` after a
+     finished reply writes `HANDOFF.md`; if refused, the new wording shows.
    - Seen live 2026-12-22 (owner's screenshot, Claude app on iPhone, a chat idle for
      days): the guard fired twice, once at `6942:49` and once at `9589:52` (the
      second after "Where are we at?"), and the third send of the same text went
@@ -641,6 +648,8 @@ else first), **parked**, **done**.
 - [ ] A `docs/` folder and ADRs, once decisions need alternatives written down.
 
 ## Shipped
+- 2026-12-23: Cache Keeper 1.2.3, PR #62: `/handoff` says why it wrote nothing and
+  what to do next; 13 new offline checks.
 - 2026-12-22: Cache Keeper 1.2.2, PR #60: the cold-send guard's elapsed time is shown
   in words (4 days 19 hours), not minutes:seconds; 16 new offline tests.
 - 2026-11-28: ETL PR 23 merged: `permissions: contents: read` for `etl.yml`, the only
