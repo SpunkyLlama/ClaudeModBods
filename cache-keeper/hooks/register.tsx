@@ -1,7 +1,7 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-import { ago } from './format'
+import { ago, noHandoff } from './format'
 import { learn, observe, tokensOf } from './lifetime'
 import { extractSection, withPinned } from './pinned'
 import { chatKey, excessKeys, restore } from './resume'
@@ -374,7 +374,7 @@ export const register: Register = (on, options) => {
       await update($, snap, s => ({ ...s, spent: s.spent + spentByFork }))
     }
     if (!r.isAnswered) {
-      return { text: `Cache Keeper: no handoff (${r.reason}). Nothing to summarize yet?` }
+      return { text: noHandoff(r) }
     }
     const cwd = await $.session.cwd()
     const path = `${cwd}/HANDOFF.md`

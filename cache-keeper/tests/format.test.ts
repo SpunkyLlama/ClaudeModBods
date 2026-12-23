@@ -1,10 +1,10 @@
-// Scenarios for hooks/format.ts (the "expired ... ago" wording). No dependencies.
+// Scenarios for hooks/format.ts (the "expired ... ago" and "no handoff" wording). No dependencies.
 // From cache-keeper/:
 //   node --experimental-strip-types tests/format.test.ts
 // Prints one line per scenario and exits non-zero if any fails.
 
 // @ts-ignore
-import { ago } from '../hooks/format.ts'
+import { ago, noHandoff } from '../hooks/format.ts'
 
 declare const console: { log(...a: unknown[]): void }
 declare const process: { exitCode?: number }
@@ -42,6 +42,21 @@ check('1 day 1 hour', ago(86400 + 3600), '1 day 1 hour')
 check('6942:49 from the old format', ago(6942 * 60 + 49), '4 days 19 hours')
 // 9589 min 52 s = 575 392 s = 6 days 15 h 49 min 52 s.
 check('9589:52 from the old format', ago(9589 * 60 + 52), '6 days 15 hours')
+
+// Why /handoff wrote nothing. Reasons are the engine's ModelForkResult arms.
+const has = (text: string, part: string) => text.includes(part)
+const nothing = noHandoff({ reason: 'nothing-to-fork' })
+check('nothing-to-fork says what to do', has(nothing, 'Send any message, wait for the reply to finish'), true)
+check('nothing-to-fork does not call the chat empty', has(nothing, 'Nothing to summarize'), false)
+check('nothing-to-fork keeps the engine reason', has(nothing, '(nothing-to-fork)'), true)
+check('api-error shows status and kind', has(noHandoff({ reason: 'api-error', status: 529, error: 'overloaded' }), 'failed (529 overloaded).'), true)
+check('api-error with no response has no "null"', has(noHandoff({ reason: 'api-error', status: null, error: 'unknown' }), 'failed (unknown).'), true)
+check('empty-reply', has(noHandoff({ reason: 'empty-reply' }), 'no text'), true)
+check('aborted', has(noHandoff({ reason: 'aborted' }), 'interrupted'), true)
+check('a reason this version does not know is still shown', has(noHandoff({ reason: 'brand-new' }), 'Reason: brand-new.'), true)
+for (const reason of ['nothing-to-fork', 'api-error', 'empty-reply', 'aborted', 'brand-new']) {
+  check(`${reason} says no file was written`, has(noHandoff({ reason }), 'no handoff written, HANDOFF.md is unchanged'), true)
+}
 
 console.log(`${passed} passed, ${failures.length} failed`)
 if (failures.length > 0) {
